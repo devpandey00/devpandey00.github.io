@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Pandey | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#050505;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* SMOOTH SCROLL */
+html{
+  scroll-behavior:smooth;
+}
+
+/* INTRO */
+.intro{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:1s ease;
+}
+
+.intro img{
+  width:320px;
+  border-radius:20px;
+  box-shadow:0 30px 120px rgba(255,80,0,0.5);
+  transition:1.4s cubic-bezier(.77,0,.18,1);
+}
+
+.intro.active img{
+  transform:scale(0.35) translate(160%,160%);
+  opacity:0.2;
+}
+
+.intro.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 10%;
+  position:relative;
+}
+
+/* CINEMATIC PHOTO BG */
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-60px;
+  bottom:-40px;
+  width:500px;
+  height:700px;
+  background:url('profile.png') no-repeat center/cover;
+  opacity:0.35;
+  filter:brightness(90%) contrast(120%);
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* TEXT */
+.hero h1{
+  font-family:'Space Grotesk';
+  font-size:4.2rem;
+  line-height:1.1;
+  background:linear-gradient(90deg,#fff,#ff4d00,#ff9a3c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.hero p{
+  opacity:0.7;
+  margin:20px 0;
+  animation:fadeUp 1.5s ease forwards;
+}
+
+/* BUTTON */
+.btn{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d00,#ff9a3c);
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 40px rgba(255,77,0,0.6);
+}
+
+/* SECTIONS */
+section{
+  padding:100px 10%;
+}
+
+/* CARDS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 40px rgba(255,77,0,0.3);
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <img src="profile.png">
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>I help brands turn attention into revenue.</h1>
+    <p>Performance Marketing • Growth Systems • Real Results</p>
+
+    <button class="btn">Get Growth Plan</button>
+
+    <p style="margin-top:20px;opacity:0.5;">
+      2M+ Views Generated • Revenue Focused • Scalable Systems
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <h2>About</h2>
+  <p>I build marketing systems that generate leads, sales and scalable growth.</p>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <h2>Results</h2>
+  <div class="projects-grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Let’s Build Something Powerful</h2>
+  <button class="btn">Contact Me</button>
+</section>
+
+<script>
+const intro=document.getElementById('intro');
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>intro.classList.add('active'),800);
+  setTimeout(()=>intro.classList.add('hide'),2200);
+});
+</script>
+
+</body>
+</html>
